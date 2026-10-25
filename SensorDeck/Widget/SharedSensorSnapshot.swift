@@ -14,6 +14,8 @@ struct SharedSensorSnapshot: Codable, Equatable, Sendable {
     var voltageVolts: Double?
     var currentAmps: Double?
     var powerWatts: Double?
+    /// "wired" / "wireless"，未充电或无法判定为 nil。Optional：老快照没有这个 key 也能解码。
+    var powerPath: String?
 
     struct HIDEntry: Codable, Equatable, Sendable {
         var name: String
@@ -53,6 +55,15 @@ struct SharedSensorSnapshot: Codable, Equatable, Sendable {
     var currentText: String { Self.valueText(currentAmps, decimals: 2, signed: true) }
     var powerText: String { Self.valueText(powerWatts, decimals: 1) }
 
+    /// Widget 上的充电方式标签；nil = 不显示。格式化只放这里，视图不做拼接。
+    var powerPathText: String? {
+        switch powerPath {
+        case "wired": return "Wired"
+        case "wireless": return "Wireless"
+        default: return nil
+        }
+    }
+
     var thermalTitle: String {
         guard let first = thermalState.first else { return "—" }
         return first.uppercased() + thermalState.dropFirst()
@@ -60,7 +71,7 @@ struct SharedSensorSnapshot: Codable, Equatable, Sendable {
 
     /// Widget 上真正会被看到的内容。App 端拿它判断“要不要叫醒 WidgetKit”。
     var displayKey: String {
-        [voltageText, currentText, powerText, thermalState].joined(separator: "|")
+        [voltageText, currentText, powerText, thermalState, powerPath ?? "-"].joined(separator: "|")
     }
 
     // MARK: - App Group I/O

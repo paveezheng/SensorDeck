@@ -64,6 +64,7 @@ struct DeckView: View {
                         design: .rounded
                     ).monospacedDigit())
                     .foregroundStyle(temperature.isPlaceholder ? Self.secondary : Self.amber)
+                    .accessibilityIdentifier("deck.temperature")
                 Text("°C")
                     .font(.system(size: heroSize * 0.34, weight: .medium, design: .rounded))
                     .foregroundStyle(Self.amber.opacity(0.7))
@@ -138,10 +139,11 @@ struct DeckView: View {
     private func statusStrip(unit: CGFloat) -> some View {
         let size = max(10, min(unit * 0.032, 15))
         return HStack(spacing: unit * 0.045) {
-            statusItem("BATT", store.reading.batteryPercentText, size: size)
-            statusItem("STATE", store.reading.charging.title, size: size)
-            statusItem("CPU", store.reading.cpuPercentText, size: size)
-            statusItem("TIME", Self.clockText(store.reading.sampledAt), size: size)
+            statusItem("BATT", store.reading.batteryPercentText, id: "deck.batt", size: size)
+            // 充电时这格显示方式（Wired / Wireless），比单纯 "Charging" 信息量高一格。
+            statusItem("STATE", store.reading.chargeShortText, id: "deck.state", size: size)
+            statusItem("CPU", store.reading.cpuPercentText, id: "deck.cpu", size: size)
+            statusItem("TIME", Self.clockText(store.reading.sampledAt), id: "deck.time", size: size)
             Spacer(minLength: 0)
             Image(systemName: deck.isAwake ? "sun.max.fill" : "moon.zzz")
                 .font(.system(size: size, weight: .semibold))
@@ -151,7 +153,7 @@ struct DeckView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func statusItem(_ title: String, _ value: String, size: CGFloat) -> some View {
+    private func statusItem(_ title: String, _ value: String, id: String, size: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(title)
                 .font(.system(size: size * 0.78, weight: .semibold))
@@ -159,6 +161,7 @@ struct DeckView: View {
             Text(value)
                 .font(.system(size: size, weight: .semibold, design: .rounded).monospacedDigit())
                 .foregroundStyle(Self.secondary)
+                .accessibilityIdentifier(id)
         }
         .lineLimit(1)
     }

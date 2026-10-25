@@ -19,6 +19,13 @@
 			remoteGlobalIDString = AA0000000000000000000200;
 			remoteInfo = SensorDeckWidget;
 		};
+		AA0000000000000000000302 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000100;
+			remoteInfo = SensorDeck;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -37,6 +44,7 @@
 		AA0000000000000000000010 /* SensorDeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SensorDeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000020 /* SensorDeckWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SensorDeckWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000040 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000060 /* SensorDeckUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SensorDeckUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -81,6 +89,11 @@
 			path = SensorDeck;
 			sourceTree = "<group>";
 		};
+		AA0000000000000000000035 /* SensorDeckUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SensorDeckUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,6 +108,11 @@
 			files = (
 			);
 		};
+		AA0000000000000000000402 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -102,6 +120,7 @@
 			isa = PBXGroup;
 			children = (
 				AA0000000000000000000030 /* SensorDeck */,
+				AA0000000000000000000035 /* SensorDeckUITests */,
 				AA0000000000000000000004 /* Frameworks */,
 				AA0000000000000000000003 /* Products */,
 			);
@@ -112,6 +131,7 @@
 			children = (
 				AA0000000000000000000010 /* SensorDeck.app */,
 				AA0000000000000000000020 /* SensorDeckWidget.appex */,
+				AA0000000000000000000060 /* SensorDeckUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -167,6 +187,27 @@
 			productReference = AA0000000000000000000020 /* SensorDeckWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		AA0000000000000000000400 /* SensorDeckUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000001400 /* Build configuration list for PBXNativeTarget "SensorDeckUITests" */;
+			buildPhases = (
+				AA0000000000000000000401 /* Sources */,
+				AA0000000000000000000402 /* Frameworks */,
+				AA0000000000000000000403 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0000000000000000000303 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA0000000000000000000035 /* SensorDeckUITests */,
+			);
+			name = SensorDeckUITests;
+			productName = SensorDeckUITests;
+			productReference = AA0000000000000000000060 /* SensorDeckUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -182,6 +223,10 @@
 					};
 					AA0000000000000000000200 = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					AA0000000000000000000400 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = AA0000000000000000000100;
 					};
 				};
 			};
@@ -201,6 +246,7 @@
 			targets = (
 				AA0000000000000000000100 /* SensorDeck */,
 				AA0000000000000000000200 /* SensorDeckWidget */,
+				AA0000000000000000000400 /* SensorDeckUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -212,6 +258,11 @@
 			);
 		};
 		AA0000000000000000000203 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		AA0000000000000000000403 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -229,6 +280,11 @@
 			files = (
 			);
 		};
+		AA0000000000000000000401 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -236,6 +292,11 @@
 			isa = PBXTargetDependency;
 			target = AA0000000000000000000200 /* SensorDeckWidget */;
 			targetProxy = AA0000000000000000000300 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000303 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000100 /* SensorDeck */;
+			targetProxy = AA0000000000000000000302 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -540,6 +601,42 @@
 			};
 			name = Release;
 		};
+		AA0000000000000000001401 /* Debug configuration for PBXNativeTarget "SensorDeckUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.sensordeck.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = SensorDeck;
+			};
+			name = Debug;
+		};
+		AA0000000000000000001402 /* Release configuration for PBXNativeTarget "SensorDeckUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.sensordeck.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = SensorDeck;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -564,6 +661,14 @@
 			buildConfigurations = (
 				AA0000000000000000001201 /* Debug configuration for PBXNativeTarget "SensorDeckWidget" */,
 				AA0000000000000000001202 /* Release configuration for PBXNativeTarget "SensorDeckWidget" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000001400 /* Build configuration list for PBXNativeTarget "SensorDeckUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000001401 /* Debug configuration for PBXNativeTarget "SensorDeckUITests" */,
+				AA0000000000000000001402 /* Release configuration for PBXNativeTarget "SensorDeckUITests" */,
 			);
 			defaultConfigurationName = Release;
 		};

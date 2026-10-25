@@ -11,6 +11,7 @@ struct SensorDeckEntry: TimelineEntry {
     let powerValue: String
     let thermalLine: String
     let thermalState: String
+    let pathLabel: String?
     let isStale: Bool
 
     static func make(date: Date, snapshot: SharedSensorSnapshot?, isPreview: Bool) -> SensorDeckEntry {
@@ -22,6 +23,7 @@ struct SensorDeckEntry: TimelineEntry {
                 powerValue: SharedSensorSnapshot.pad("14.7", to: 5),
                 thermalLine: "Nominal",
                 thermalState: "nominal",
+                pathLabel: "Wired",
                 isStale: false
             )
         }
@@ -37,6 +39,7 @@ struct SensorDeckEntry: TimelineEntry {
             powerValue: snapshot.powerText,
             thermalLine: snapshot.thermalTitle,
             thermalState: snapshot.thermalState,
+            pathLabel: snapshot.powerPathText,
             isStale: snapshot.isStale(at: date)
         )
     }
@@ -49,6 +52,7 @@ struct SensorDeckEntry: TimelineEntry {
             powerValue: SharedSensorSnapshot.pad("—", to: 5),
             thermalLine: "—",
             thermalState: "unknown",
+            pathLabel: nil,
             isStale: true
         )
     }
@@ -152,6 +156,13 @@ struct SensorDeckStandByView: View {
                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                 .foregroundStyle(thermalColor)
                 .contentTransition(.identity)
+            // 充电方式：位置常驻语义和 STALE 一样 —— 只在内容变化时原地换字，不动画。
+            if let pathLabel = entry.pathLabel {
+                Text(pathLabel)
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .foregroundStyle(secondaryText)
+                    .contentTransition(.identity)
+            }
             Spacer(minLength: 0)
             // 位置常驻，只切换透明度，出现/消失时不会顶动上面的行。
             Text("STALE")
@@ -220,6 +231,7 @@ struct SensorDeckStandByView: View {
         powerValue: SharedSensorSnapshot.valueText(10.8, decimals: 1),
         thermalLine: "Fair",
         thermalState: "fair",
+        pathLabel: "Wireless",
         isStale: true
     )
 }

@@ -37,6 +37,7 @@ struct DashboardView: View {
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
                     .contentTransition(.numericText())
+                    .accessibilityIdentifier("dashboard.temperature")
 
                 Text(store.reading.batteryCaption)
                     .font(.subheadline)
@@ -83,14 +84,14 @@ struct DashboardView: View {
                 .clipShape(Capsule())
 
             HStack(spacing: 16) {
-                labeledValue("Battery", store.reading.batteryPercentText)
-                labeledValue("State", store.reading.charging.title)
+                labeledValue("Battery", store.reading.batteryPercentText, id: "dashboard.battery")
+                labeledValue("State", store.reading.chargeStateText, id: "dashboard.state", tint: stateTint)
             }
 
             HStack(spacing: 16) {
-                labeledValue("Voltage", store.reading.voltageText)
-                labeledValue("Current", store.reading.currentText)
-                labeledValue("Power", store.reading.powerText)
+                labeledValue("Voltage", store.reading.voltageText, id: "dashboard.voltage")
+                labeledValue("Current", store.reading.currentText, id: "dashboard.current")
+                labeledValue("Power", store.reading.powerText, id: "dashboard.power")
             }
 
             Text(store.reading.electricalCaption)
@@ -141,14 +142,28 @@ struct DashboardView: View {
         .padding(.top, 8)
     }
 
-    private func labeledValue(_ title: String, _ value: String) -> some View {
+    /// 充电中用系统电池的绿色语言；其余状态保持主文本色，不给状态行加多余装饰。
+    private var stateTint: Color {
+        switch store.reading.charging {
+        case .charging, .full:
+            return Color(red: 0.35, green: 0.82, blue: 0.48)
+        default:
+            return .primary
+        }
+    }
+
+    private func labeledValue(_ title: String, _ value: String, id: String, tint: Color = .primary) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Text(value)
                 .font(.title3.monospacedDigit().weight(.medium))
-                .foregroundStyle(.primary)
+                .foregroundStyle(tint)
+                // "Charging · Wireless" 这类长值不换行，靠缩放兜底。
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .accessibilityIdentifier(id)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

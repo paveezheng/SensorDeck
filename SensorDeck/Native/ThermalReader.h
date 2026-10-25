@@ -18,6 +18,12 @@ FOUNDATION_EXPORT SDNativeStatus const SDNativeStatusRestricted;
 @property (nonatomic, nullable, copy) NSNumber *batteryCelsius;
 @property (nonatomic, copy) SDNativeStatus batteryTemperatureStatus;
 @property (nonatomic, nullable, copy) NSString *batteryTemperatureSource;
+// 系统展示口径的电量（0...1）：IOPS Current/Max Capacity 是状态栏百分比的来源；
+// UIDevice.batteryLevel 是原始电量计读数，和系统显示经常差 1-2%。拿不到时为 nil，Swift 端回退 UIDevice。
+@property (nonatomic, nullable, copy) NSNumber *displayBatteryLevel;
+@property (nonatomic, nullable, copy) NSString *displayBatteryLevelSource;
+// 充电方式：@"wired" / @"wireless" / nil（没插电或无法判定）。
+@property (nonatomic, nullable, copy) NSString *chargingPath;
 @property (nonatomic, copy) NSArray<SDHIDSensor *> *hidSensors;
 @property (nonatomic, copy) SDNativeStatus hidStatus;
 @property (nonatomic, nullable, copy) NSNumber *voltageVolts;

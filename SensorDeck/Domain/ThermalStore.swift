@@ -158,7 +158,11 @@ final class ThermalStore {
         device.isBatteryMonitoringEnabled = true
 
         let level = device.batteryLevel
-        let batteryLevel: Double? = level < 0 ? nil : Double(level)
+        let native = ThermalReader.readOnce()
+        let deviceBatteryLevel: Double? = level < 0 ? nil : Double(level)
+        // 优先系统展示口径（IOPS Current/Max Capacity，状态栏同源）；
+        // UIDevice.batteryLevel 是原始电量计读数，和系统显示会差 1-2%，只做回退。
+        let batteryLevel: Double? = native.displayBatteryLevel?.doubleValue ?? deviceBatteryLevel
         let charging: ChargingState = {
             switch device.batteryState {
             case .charging: return .charging
@@ -167,8 +171,14 @@ final class ThermalStore {
             default: return .unknown
             }
         }()
+        // 只在系统明确"在充电/已充满"时才给充电方式定性；拔线时归 unknown。
+        let powerPath: PowerPath = {
+            guard charging == .charging || charging == .full else { return .unknown }
+            if native.chargingPath == "wired" { return .wired }
+            if native.chargingPath == "wireless" { return .wireless }
+            return .unknown
+        }()
         let thermal = ThermalLevel(processInfo: ProcessInfo.processInfo.thermalState)
-        let native = ThermalReader.readOnce()
 
         // 拔线时充电电流轨没有意义，显示 — 而不是 +0.00 A / 0.0 W。
         // 电压保留：它来自电池组（PMU VP0u），拔线后依然是真实读数。
@@ -187,6 +197,7 @@ final class ThermalStore {
             thermal: thermal,
             batteryLevel: batteryLevel,
             charging: charging,
+            powerPath: powerPath,
             voltageVolts: native.voltageVolts?.doubleValue,
             voltageSource: native.voltageSource,
             voltageAvailability: Self.availability(native.voltageStatus),
@@ -282,7 +293,9 @@ final class ThermalStore {
             cpuUsage: reading.cpuUsage,
             voltageVolts: reading.voltageVolts,
             currentAmps: reading.currentAmps,
-            powerWatts: reading.powerWatts
+            powerWatts: reading.powerWatts,
+            powerPath: (reading.powerPath == .wired || reading.powerPath == .wireless)
+                ? reading.powerPath.rawValue : nil
         )
     }
 

@@ -70,6 +70,22 @@ enum ChargingState: String, Sendable {
     }
 }
 
+/// 充电方式。iOS 没有公开 API 区分有线 / 无线，这个值来自
+/// ThermalReader 的电路特征判定（输入侧电轨 ≥4.6V = 有线；无线时整条输入轨不存在）。
+enum PowerPath: String, Sendable {
+    case wired
+    case wireless
+    case unknown
+
+    var title: String {
+        switch self {
+        case .wired: return "Wired"
+        case .wireless: return "Wireless"
+        case .unknown: return "—"
+        }
+    }
+}
+
 struct NamedTemperature: Equatable, Identifiable, Sendable {
     var index: Int
     var name: String
@@ -89,6 +105,7 @@ struct SensorReading: Equatable, Sendable {
     var thermal: ThermalLevel
     var batteryLevel: Double?
     var charging: ChargingState
+    var powerPath: PowerPath
     var voltageVolts: Double?
     var voltageSource: String?
     var voltageAvailability: ReadingAvailability
@@ -111,6 +128,7 @@ struct SensorReading: Equatable, Sendable {
         thermal: .unknown,
         batteryLevel: nil,
         charging: .unknown,
+        powerPath: .unknown,
         voltageVolts: nil,
         voltageSource: nil,
         voltageAvailability: .unavailable,
@@ -134,6 +152,7 @@ struct SensorReading: Equatable, Sendable {
         thermal: .fair,
         batteryLevel: 0.76,
         charging: .charging,
+        powerPath: .wired,
         voltageVolts: 4.18,
         voltageSource: "PMU vbat",
         voltageAvailability: .available,
@@ -162,6 +181,24 @@ struct SensorReading: Equatable, Sendable {
     var batteryPercentText: String {
         guard let batteryLevel else { return "—" }
         return "\(Int((batteryLevel * 100).rounded()))%"
+    }
+
+    /// Dashboard 的 State 值：充电时区分有线 / 无线，方式未知就退回纯状态。
+    var chargeStateText: String {
+        guard charging == .charging || charging == .full,
+              powerPath == .wired || powerPath == .wireless else {
+            return charging.title
+        }
+        return "\(charging.title) · \(powerPath.title)"
+    }
+
+    /// Deck 状态条的短版本：条内空间小，充电时只显示方式本身。
+    var chargeShortText: String {
+        guard charging == .charging || charging == .full,
+              powerPath == .wired || powerPath == .wireless else {
+            return charging.title
+        }
+        return powerPath.title
     }
 
     var cpuPercentText: String {
