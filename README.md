@@ -2,7 +2,7 @@
 
 个人用 iPhone 仪表盘：前台读温度 / 热状态，StandBy 小组件只显示 App 写好的快照。
 
-不要用正式版 Xcode 26 打开。本工程按 **Xcode 27 beta + iOS 27** 配置。
+本工程需要 **Xcode 27 或更新版本**，部署目标为 **iOS 27**。
 
 ## 文件职责
 
@@ -25,7 +25,7 @@
 
 ### 0. 你需要什么
 
-- Mac 上的 **Xcode-beta**（27）
+- Mac 上的 **Xcode 27 或更新版本**
 - 一根充电线
 - 免费 Apple ID（手机下 App 用的那个就行，不必付费开发者账号）
 - iPhone 系统尽量是 **iOS 27**。如果还是 iOS 26，见文末「Deployment Target」
@@ -36,7 +36,7 @@
 2. 打开，手机会重启
 3. 重启后再确认一次「打开」
 
-没有这一项：先用线连上 Mac，用 Xcode-beta 打开本工程一次，再回头看设置。
+没有这一项：先用线连上 Mac，用 Xcode 27 打开本工程一次，再回头看设置。
 
 ### 2. 用线连上，信任这台电脑
 
@@ -44,18 +44,16 @@
 2. iPhone 弹出「要信任这台电脑吗？」→ **信任**，输入锁屏密码
 3. Mac 上如果弹出「要访问 iPhone 吗？」→ 允许
 
-### 3. 用 Xcode-beta 打开工程
-
-不要点正式版 Xcode。
+### 3. 用 Xcode 27 打开工程
 
 - 访达里打开 `SensorDeck.xcodeproj`
-- 或终端：
+- 或在仓库根目录运行：
 
 ```bash
-open -a Xcode-beta "/Volumes/Default/Documents/CodeProjects/sensor-deck/SensorDeck.xcodeproj"
+open -a Xcode SensorDeck.xcodeproj
 ```
 
-第一次打开 Xcode-beta 会装额外组件，等它装完。
+如果 Xcode 27 安装为单独的 `Xcode-beta.app`，将命令中的 `Xcode` 换成 `Xcode-beta`。首次启动时，等待 Xcode 安装所需组件。
 
 ### 4. 登录 Apple ID（Personal Team）
 
